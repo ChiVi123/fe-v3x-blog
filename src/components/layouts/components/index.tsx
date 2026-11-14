@@ -1,3 +1,5 @@
+export * from "./site-footer-auth";
+export * from "./site-header-auth";
 export * from "./site-header-bookmark";
 export * from "./site-header-menu-mobile";
 export * from "./site-header-menu-overlay";

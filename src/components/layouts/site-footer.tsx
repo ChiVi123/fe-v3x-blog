@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { SiteFooterAuth } from "~/components/layouts/components/site-footer-auth";
 import { SiteFooterAuthors } from "~/components/layouts/components/site-footer-authors";
 import { SiteFooterBottomBar } from "~/components/layouts/components/site-footer-bottom-bar";
 import { SiteFooterCategories } from "~/components/layouts/components/site-footer-categories";
@@ -44,6 +45,8 @@ export default function SiteFooter() {
           <Suspense fallback={<div>Loading...</div>}>
             <SiteFooterAuthors />
           </Suspense>
+
+          <SiteFooterAuth />
 
           <div>
             <h4 className="font-mono font-medium text-[.62rem] tracking-[.18em] uppercase text-inverse-muted mb-4">

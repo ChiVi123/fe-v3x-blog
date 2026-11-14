@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  SiteHeaderAuth,
   SiteHeaderBookmark,
   SiteHeaderMenuMobile,
   SiteHeaderNav,
@@ -43,13 +44,7 @@ export default async function SiteHeader() {
             <SiteHeaderSearchButton />
             <SiteHeaderBookmark />
             <SiteHeaderThemeButton />
-
-            <Link
-              className="hidden md:inline-flex font-mono text-[.68rem] tracking-widest uppercase bg-foreground text-background px-[1.1rem] py-[.62rem] transition-[background_.25s] hover:bg-son hover:text-white"
-              href="/#dang-ky"
-            >
-              Đăng ký
-            </Link>
+            <SiteHeaderAuth />
           </div>
         </div>
       </header>

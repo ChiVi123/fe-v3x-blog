@@ -19,13 +19,9 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-ARG NEXT_PUBLIC_API_URL
+ARG API_URL=http://server:4000
+ENV API_URL=${API_URL}
 
-# API_URL is a server-side runtime env — not baked into the JS bundle.
-# Set a placeholder so Next.js doesn't throw on missing env during build;
-# the real value is injected at container start via docker-compose environment.
-ENV API_URL=http://build-placeholder
-ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
 
 ENV NEXT_TELEMETRY_DISABLED=1
 

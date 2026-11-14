@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro, Fraunces, IBM_Plex_Mono } from "next/font/google";
 import { type ReactNode, Suspense } from "react";
 import SiteFooter from "~/components/layouts/site-footer";
 import SiteHeader from "~/components/layouts/site-header";
+import { AuthProvider } from "~/components/shared/auth-provider";
 import { HoverPreview } from "~/components/shared/hover-preview";
 import { ReadingStoreProvider } from "~/components/shared/reading-provider";
 import { ResumeBar } from "~/components/shared/resume-bar";
@@ -38,8 +39,7 @@ export const metadata: Metadata = {
     default: "TẠP. — Tạp chí những ý nghĩ lang thang",
     template: "%s — TẠP.",
   },
-  description:
-    "Tạp chí trực tuyến về viết, đọc và sống chậm. Một bài mỗi ngày, trừ những ngày chúng tôi bận đọc.",
+  description: "Tạp chí trực tuyến về viết, đọc và sống chậm. Một bài mỗi ngày, trừ những ngày chúng tôi bận đọc.",
 };
 
 export const viewport: Viewport = {
@@ -52,9 +52,7 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html
       lang="vi"
@@ -63,38 +61,35 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="grain min-h-dvh flex flex-col">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <ReadingStoreProvider>
-            {/* Skip link */}
-            <a
-              href="#main"
-              className="fixed -top-12 left-4 z-200 bg-son text-white px-4 py-[.6rem] font-mono font-semibold text-[.72rem] tracking-widest transition-[top_.2s] focus:top-3"
-            >
-              Nội dung chính
-            </a>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <AuthProvider>
+            <ReadingStoreProvider>
+              {/* Skip link */}
+              <a
+                href="#main"
+                className="fixed -top-12 left-4 z-200 bg-son text-white px-4 py-[.6rem] font-mono font-semibold text-[.72rem] tracking-widest transition-[top_.2s] focus:top-3"
+              >
+                Nội dung chính
+              </a>
 
-            <Suspense
-              fallback={
-                <header className="sticky top-0 z-50 bg-(--background)/85 backdrop-blur border-b border-border h-(--header-h)" />
-              }
-            >
-              <SiteHeader />
-            </Suspense>
+              <Suspense
+                fallback={
+                  <header className="sticky top-0 z-50 bg-(--background)/85 backdrop-blur border-b border-border h-(--header-h)" />
+                }
+              >
+                <SiteHeader />
+              </Suspense>
 
-            <main id="main" className="flex-1">
-              {children}
-            </main>
+              <main id="main" className="flex-1">
+                {children}
+              </main>
 
-            <SiteFooter />
-            <ToastContainer />
-            <ResumeBar />
-            <HoverPreview />
-          </ReadingStoreProvider>
+              <SiteFooter />
+              <ToastContainer />
+              <ResumeBar />
+              <HoverPreview />
+            </ReadingStoreProvider>
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>
