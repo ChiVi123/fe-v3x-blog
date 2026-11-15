@@ -5,7 +5,7 @@ import { ArrowUp } from "lucide-react";
 export function SiteFooterBottomBar() {
   return (
     <div className="flex justify-between items-center gap-4 flex-wrap border-t border-inverse-border pt-[1.4rem] font-mono text-[.64rem] tracking-widest uppercase text-inverse-muted">
-      <span>© 2025 TẠP — viết &amp; dàn trang tại Hà Nội</span>
+      <span>© 2026 TẠP — viết &amp; dàn trang tại Hà Nội</span>
       <span>Mọi bài viết là hư cấu</span>
       <button
         type="button"

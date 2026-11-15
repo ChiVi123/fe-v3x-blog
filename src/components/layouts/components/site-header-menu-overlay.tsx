@@ -78,7 +78,6 @@ export function SiteHeaderMenuOverlay() {
           {users.map((user) => (
             <Link key={user.id} href={`/tac-gia/${user.id}`} className="menu-m-link" onClick={handleClose}>
               <span>{user.username}</span>
-              <span className="menu-m-cnt">NaN bài</span>
             </Link>
           ))}
           <p className="font-mono text-[.6rem] tracking-[.22em] uppercase text-inverse-muted mt-[1.8rem] mb-[.3rem]">
