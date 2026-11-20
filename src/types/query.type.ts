@@ -16,7 +16,7 @@ export type PostQuery = PaginationQuery<Pick<PostRow, "title" | "createdAt" | "u
   author?: string;
   category?: string;
 };
-export type UserQuery = PaginationQuery<Pick<Author, "id" | "username" | "email" | "createdAt" | "updatedAt">>;
+export type UserQuery = PaginationQuery<Pick<Author, "id" | "username" | "createdAt">>;
 
 export type PostQueryResult = QueryResult<PostRow>;
 export type UserQueryResult = QueryResult<Author>;

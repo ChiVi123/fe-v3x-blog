@@ -23,11 +23,9 @@ export type Category = {
 export type Author = {
   id: string;
   username: string;
-  email: string;
-  bio: string;
-  role: string;
+  bio: string | null;
+  avatarId: string | null;
   createdAt: string;
-  updatedAt: string;
 };
 
 export type Image = {
