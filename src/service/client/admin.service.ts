@@ -1,6 +1,29 @@
-import type { AdminStats } from "~/types";
+import type { AdminStats, AdminUser, AdminUserQuery, AdminUserQueryResult, UserRole, UserStatus } from "~/types";
 import { apiClient } from "./api-client";
 
 export function getAdminStats(): Promise<AdminStats> {
   return apiClient.get<AdminStats>("/admin/stats");
+}
+
+export function getAdminUsers(query: AdminUserQuery): Promise<AdminUserQueryResult> {
+  const params = new URLSearchParams();
+  if (query.query) params.set("query", query.query);
+  if (query.role) params.set("role", query.role);
+  if (query.status) params.set("status", query.status);
+  if (query.page !== undefined && query.page !== null) params.set("page", String(query.page));
+  if (query.limit !== undefined && query.limit !== null) params.set("limit", String(query.limit));
+  if (query.sortBy) params.set("sortBy", String(query.sortBy));
+  if (query.sortOrder) params.set("sortOrder", query.sortOrder);
+  const qs = params.toString();
+  return apiClient.get<AdminUserQueryResult>(`/admin/users${qs ? `?${qs}` : ""}`);
+}
+
+/** Kết quả PATCH không có postsCount — caller phải giữ lại giá trị cũ. */
+export function updateAdminUserRole(id: string, role: UserRole): Promise<Omit<AdminUser, "postsCount">> {
+  return apiClient.patch<Omit<AdminUser, "postsCount">>(`/admin/users/${id}/role`, { role });
+}
+
+/** Kết quả PATCH không có postsCount — caller phải giữ lại giá trị cũ. */
+export function updateAdminUserStatus(id: string, status: UserStatus): Promise<Omit<AdminUser, "postsCount">> {
+  return apiClient.patch<Omit<AdminUser, "postsCount">>(`/admin/users/${id}/status`, { status });
 }
