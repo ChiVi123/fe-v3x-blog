@@ -1,12 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro, Fraunces, IBM_Plex_Mono } from "next/font/google";
-import { type ReactNode, Suspense } from "react";
-import SiteFooter from "~/components/layouts/site-footer";
-import SiteHeader from "~/components/layouts/site-header";
+import type { ReactNode } from "react";
 import { AuthProvider } from "~/components/shared/auth-provider";
-import { HoverPreview } from "~/components/shared/hover-preview";
 import { ReadingStoreProvider } from "~/components/shared/reading-provider";
-import { ResumeBar } from "~/components/shared/resume-bar";
 import { ThemeProvider } from "~/components/shared/theme-provider";
 import { ToastContainer } from "~/components/shared/toast";
 import "./globals.css";
@@ -60,7 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       className={`${sans.variable} ${serif.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
-      <body className="grain min-h-dvh flex flex-col">
+      <body className="min-h-dvh">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <AuthProvider>
             <ReadingStoreProvider>
@@ -72,22 +68,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
                 Nội dung chính
               </a>
 
-              <Suspense
-                fallback={
-                  <header className="sticky top-0 z-50 bg-(--background)/85 backdrop-blur border-b border-border h-(--header-h)" />
-                }
-              >
-                <SiteHeader />
-              </Suspense>
-
-              <main id="main" className="flex-1">
-                {children}
-              </main>
-
-              <SiteFooter />
+              {children}
               <ToastContainer />
-              <ResumeBar />
-              <HoverPreview />
             </ReadingStoreProvider>
           </AuthProvider>
         </ThemeProvider>

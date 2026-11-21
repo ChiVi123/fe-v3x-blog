@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
    */
   async rewrites() {
     const api = (process.env.API_URL || "http://localhost:8080").replace(/\/+$/, "");
-    return ["auth", "categories", "posts", "users"].map((r) => ({
+    return ["auth", "admin", "categories", "posts", "users"].map((r) => ({
       source: `/api/${r}/:path*`,
       destination: `${api}/${r}/:path*`,
     }));
