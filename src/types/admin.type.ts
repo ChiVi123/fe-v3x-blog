@@ -48,3 +48,19 @@ export type AdminPostQuery = PaginationQuery<Pick<PostRow, "title" | "createdAt"
 
 export type AdminUserQueryResult = QueryResult<AdminUser>;
 export type AdminPostQueryResult = QueryResult<AdminPostRow>;
+
+/** Một dòng trong GET /categories (postsCount chỉ đếm bài đã xuất bản). */
+export type CategoryRow = {
+  id: string;
+  name: string;
+  postsCount: number;
+};
+
+/** Kết quả POST / PATCH /categories (không có postsCount). */
+export type CategoryMutationResult = {
+  id: string;
+  name: string;
+  slug: string;
+  createdAt: string;
+  updatedAt: string | null;
+};

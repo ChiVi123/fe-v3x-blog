@@ -1,4 +1,13 @@
-import type { AdminStats, AdminUser, AdminUserQuery, AdminUserQueryResult, UserRole, UserStatus } from "~/types";
+import type {
+  AdminStats,
+  AdminUser,
+  AdminUserQuery,
+  AdminUserQueryResult,
+  CategoryMutationResult,
+  CategoryRow,
+  UserRole,
+  UserStatus,
+} from "~/types";
 import { apiClient } from "./api-client";
 
 export function getAdminStats(): Promise<AdminStats> {
@@ -26,4 +35,21 @@ export function updateAdminUserRole(id: string, role: UserRole): Promise<Omit<Ad
 /** Kết quả PATCH không có postsCount — caller phải giữ lại giá trị cũ. */
 export function updateAdminUserStatus(id: string, status: UserStatus): Promise<Omit<AdminUser, "postsCount">> {
   return apiClient.patch<Omit<AdminUser, "postsCount">>(`/admin/users/${id}/status`, { status });
+}
+
+export async function getCategories(): Promise<CategoryRow[]> {
+  const res = await apiClient.get<{ data: CategoryRow[] }>("/categories");
+  return res.data;
+}
+
+export function createCategory(name: string): Promise<CategoryMutationResult> {
+  return apiClient.post<CategoryMutationResult>("/categories", { name });
+}
+
+export function renameCategory(id: string, name: string): Promise<CategoryMutationResult> {
+  return apiClient.patch<CategoryMutationResult>(`/categories/${id}`, { name });
+}
+
+export function deleteCategory(id: string): Promise<void> {
+  return apiClient.delete(`/categories/${id}`);
 }
