@@ -1,4 +1,6 @@
 import type {
+  AdminPostQuery,
+  AdminPostQueryResult,
   AdminStats,
   AdminUser,
   AdminUserQuery,
@@ -52,4 +54,17 @@ export function renameCategory(id: string, name: string): Promise<CategoryMutati
 
 export function deleteCategory(id: string): Promise<void> {
   return apiClient.delete(`/categories/${id}`);
+}
+
+export function getAdminPosts(query: AdminPostQuery): Promise<AdminPostQueryResult> {
+  const params = new URLSearchParams();
+  if (query.status) params.set("status", query.status);
+  if (query.author) params.set("author", query.author);
+  if (query.category) params.set("category", query.category);
+  if (query.page !== undefined && query.page !== null) params.set("page", String(query.page));
+  if (query.limit !== undefined && query.limit !== null) params.set("limit", String(query.limit));
+  if (query.sortBy) params.set("sortBy", String(query.sortBy));
+  if (query.sortOrder) params.set("sortOrder", query.sortOrder);
+  const qs = params.toString();
+  return apiClient.get<AdminPostQueryResult>(`/admin/posts${qs ? `?${qs}` : ""}`);
 }
