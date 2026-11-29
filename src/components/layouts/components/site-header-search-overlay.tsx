@@ -4,15 +4,15 @@ import { Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useContext, useEffect, useRef, useState } from "react";
 import { HeaderContext } from "~/components/layouts/components/header-context";
+import { usePostSearch } from "~/hooks/use-post-search";
 import { dateFormat } from "~/lib/utils";
-import type { PostRow } from "~/types";
 
 export function SiteHeaderSearchOverlay() {
   const { searchOpen, setSearchOpen } = useContext(HeaderContext);
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
-  const [results, _setResults] = useState<PostRow[]>([]);
+  const { results, isLoading, error } = usePostSearch(q, searchOpen);
   const [recents, setRecents] = useState<string[]>([]);
 
   const SUG = [
@@ -85,7 +85,7 @@ export function SiteHeaderSearchOverlay() {
             value={q}
             onChange={(e) => handleSearch(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && results.length) go(results[0].slug);
+              if (e.key === "Enter" && !isLoading && results.length) go(results[0].slug);
             }}
           />
           <button
@@ -115,12 +115,12 @@ export function SiteHeaderSearchOverlay() {
           ))}
         </div>
         {/* results */}
-        <div className="max-h-[46vh] overflow-auto" id="searchResults">
-          {results.length === 0 ? (
+        <div className="max-h-[46vh] overflow-auto" id="searchResults" aria-live="polite">
+          {q.trim() === "" ? (
             <p className="px-5 py-[2.2rem] font-mono text-[.72rem] text-muted-foreground">
-              Không tìm thấy bài nào cho &ldquo;{q}&rdquo; — thử một từ khác, hoặc tìm không cần dấu.
+              Gõ để tìm bài viết — có dấu hay không dấu đều được.
             </p>
-          ) : (
+          ) : results.length > 0 ? (
             results.map((p) => (
               <button
                 type="button"
@@ -139,6 +139,16 @@ export function SiteHeaderSearchOverlay() {
                 </span>
               </button>
             ))
+          ) : isLoading ? (
+            <p className="px-5 py-[2.2rem] font-mono text-[.72rem] text-muted-foreground">Đang tìm…</p>
+          ) : error ? (
+            <p role="alert" className="px-5 py-[2.2rem] font-mono text-[.72rem] text-destructive">
+              {error}
+            </p>
+          ) : (
+            <p className="px-5 py-[2.2rem] font-mono text-[.72rem] text-muted-foreground">
+              Không tìm thấy bài nào cho &ldquo;{q}&rdquo; — thử một từ khác, hoặc tìm không cần dấu.
+            </p>
           )}
         </div>
         <div className="flex justify-between px-5 py-[.8rem] font-mono text-[.6rem] tracking-[.12em] uppercase text-muted-foreground">
