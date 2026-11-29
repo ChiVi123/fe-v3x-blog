@@ -1,4 +1,4 @@
-import type { PostRow } from "~/types/entities.type";
+import type { Author, Image, PostRow } from "~/types/entities.type";
 import type { PaginationQuery, QueryResult } from "~/types/query.type";
 
 export type UserRole = "admin" | "user";
@@ -63,4 +63,41 @@ export type CategoryMutationResult = {
   slug: string;
   createdAt: string;
   updatedAt: string | null;
+};
+/** GET /posts/me/:id (có thumbnail và author công khai). */
+export type ManagedPost = {
+  id: string;
+  title: string;
+  slug: string;
+  content: string;
+  readingTime: number;
+  status: PostStatus;
+  publishedAt: string | null;
+  categoryId: string;
+  authorId: string;
+  thumbnailId: string | null;
+  createdAt: string;
+  updatedAt: string | null;
+  author: Author | null;
+  thumbnail: (Image & { alt: string }) | null;
+};
+
+/** Kết quả POST / PATCH /posts (không kèm author, thumbnail). */
+export type PostMutationResult = Omit<ManagedPost, "author" | "thumbnail">;
+
+export type CreatePostInput = {
+  title: string;
+  content: string;
+  categoryId: string;
+  thumbnailId?: string | null;
+};
+
+export type UpdatePostInput = Partial<CreatePostInput>;
+
+/** Kết quả POST /images. */
+export type UploadedImage = {
+  id: string;
+  url: string;
+  alt: string;
+  metadata: { width: number; height: number; format: string; size: number };
 };

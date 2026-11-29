@@ -7,6 +7,12 @@ import type {
   AdminUserQueryResult,
   CategoryMutationResult,
   CategoryRow,
+  CreatePostInput,
+  ManagedPost,
+  PostMutationResult,
+  PostStatus,
+  UpdatePostInput,
+  UploadedImage,
   UserRole,
   UserStatus,
 } from "~/types";
@@ -67,4 +73,31 @@ export function getAdminPosts(query: AdminPostQuery): Promise<AdminPostQueryResu
   if (query.sortOrder) params.set("sortOrder", query.sortOrder);
   const qs = params.toString();
   return apiClient.get<AdminPostQueryResult>(`/admin/posts${qs ? `?${qs}` : ""}`);
+}
+
+export function getMyPost(id: string): Promise<ManagedPost> {
+  return apiClient.get<ManagedPost>(`/posts/me/${id}`);
+}
+
+export function createPost(input: CreatePostInput): Promise<PostMutationResult> {
+  return apiClient.post<PostMutationResult>("/posts", input);
+}
+
+export function updatePost(id: string, input: UpdatePostInput): Promise<PostMutationResult> {
+  return apiClient.patch<PostMutationResult>(`/posts/${id}`, input);
+}
+
+export function changePostStatus(id: string, status: PostStatus): Promise<PostMutationResult> {
+  return apiClient.patch<PostMutationResult>(`/posts/${id}/status`, { status });
+}
+
+export function deletePost(id: string): Promise<void> {
+  return apiClient.delete(`/posts/${id}`);
+}
+
+export function uploadImage(file: File, alt: string): Promise<UploadedImage> {
+  const form = new FormData();
+  form.append("file", file);
+  form.append("alt", alt);
+  return apiClient.post<UploadedImage>("/images", form);
 }

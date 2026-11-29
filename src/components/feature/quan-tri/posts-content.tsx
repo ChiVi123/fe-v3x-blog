@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pencil, Plus, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -12,7 +12,7 @@ const LIMIT = 10;
 
 const SKELETON_ROW_KEYS = Array.from({ length: LIMIT }, (_, i) => `skeleton-row-${i}`);
 
-const TABLE_COLUMNS = ["Tiêu đề", "Chuyên mục", "Tác giả", "Trạng thái", "Ngày tạo", "Xuất bản"];
+const TABLE_COLUMNS = ["Tiêu đề", "Chuyên mục", "Tác giả", "Trạng thái", "Ngày tạo", "Xuất bản", "Thao tác"];
 
 const selectClass =
   "h-8 border border-input bg-transparent px-2 font-mono text-[.72rem] tracking-[.04em] focus:border-foreground focus:outline-none cursor-pointer";
@@ -142,14 +142,23 @@ export function PostsContent() {
   return (
     <div>
       {/* Tiêu đề */}
-      <div className="border-b border-foreground pb-[1.3rem]">
-        <p className="font-mono text-[.68rem] tracking-[.18em] uppercase text-son">Quản trị</p>
-        <h1
-          className="mt-2 font-serif font-medium tracking-[-0.01em]"
-          style={{ fontVariationSettings: '"opsz" 100', fontSize: "clamp(1.8rem,3.4vw,2.7rem)" }}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-foreground pb-[1.3rem]">
+        <div>
+          <p className="font-mono text-[.68rem] tracking-[.18em] uppercase text-son">Quản trị</p>
+          <h1
+            className="mt-2 font-serif font-medium tracking-[-0.01em]"
+            style={{ fontVariationSettings: '"opsz" 100', fontSize: "clamp(1.8rem,3.4vw,2.7rem)" }}
+          >
+            Bài viết
+          </h1>
+        </div>
+        <Link
+          href="/quan-tri/bai-viet/moi"
+          className="inline-flex items-center gap-1.5 border border-foreground bg-foreground px-4 py-2 font-mono text-[.68rem] tracking-widest uppercase text-background transition-opacity hover:opacity-80"
         >
-          Bài viết
-        </h1>
+          <Plus className="h-3.5 w-3.5" strokeWidth={2} />
+          Viết bài
+        </Link>
       </div>
 
       {/* Bộ lọc */}
@@ -290,6 +299,7 @@ export function PostsContent() {
                     <td className="max-w-80 py-3 pr-4">
                       {post.status === "published" ? (
                         <Link
+                          data-id={post.id}
                           href={`/bai-viet/${post.slug}`}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -298,7 +308,9 @@ export function PostsContent() {
                           {post.title}
                         </Link>
                       ) : (
-                        <span className="font-medium leading-tight">{post.title}</span>
+                        <span data-id={post.id} className="font-medium leading-tight">
+                          {post.title}
+                        </span>
                       )}
                       <p className="mt-0.5 font-mono text-[.58rem] tracking-[.08em] uppercase text-muted-foreground">
                         {post.readingTime} phút đọc
@@ -310,8 +322,17 @@ export function PostsContent() {
                     <td className="py-3 pr-4 font-mono text-[.68rem] text-muted-foreground">
                       {formatDate(post.createdAt)}
                     </td>
-                    <td className="py-3 font-mono text-[.68rem] text-muted-foreground">
+                    <td className="py-3 pr-4 font-mono text-[.68rem] text-muted-foreground">
                       {post.publishedAt ? formatDate(post.publishedAt) : "—"}
+                    </td>
+                    <td className="py-3">
+                      <Link
+                        href={`/quan-tri/bai-viet/${post.id}`}
+                        className="inline-flex items-center gap-1 border border-border px-2 py-1 font-mono text-[.6rem] tracking-[.08em] uppercase transition-colors hover:border-foreground"
+                      >
+                        <Pencil className="h-3 w-3" strokeWidth={2} />
+                        Sửa
+                      </Link>
                     </td>
                   </tr>
                 ))}
