@@ -94,6 +94,9 @@ export function SiteHeaderMenuOverlay() {
                   <p className="font-mono text-[.66rem] text-inverse-muted truncate">{user.email}</p>
                 </div>
               </div>
+              <Link href={`/tac-gia/${user.id}`} className="menu-m-link" onClick={handleClose}>
+                <span>Hồ sơ của tôi</span>
+              </Link>
               <button
                 type="button"
                 onClick={async () => {

@@ -143,6 +143,14 @@ export function SiteHeaderAuth() {
           {/* Links & Actions */}
           <div className="pt-2 flex flex-col gap-1">
             <Link
+              href={`/tac-gia/${user.id}`}
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-2 px-2 py-1.5 font-mono text-[.68rem] tracking-wider uppercase text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            >
+              <User className="w-3.5 h-3.5" strokeWidth={1.8} />
+              <span>Hồ sơ của tôi</span>
+            </Link>
+            <Link
               href="/da-luu"
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-2 px-2 py-1.5 font-mono text-[.68rem] tracking-wider uppercase text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"

@@ -2,14 +2,15 @@
 
 import { createContext, useCallback, useEffect, useMemo, useState } from "react";
 import { onUnauthorized } from "~/service/client/api-client";
-import { getMe, loginUser, logoutUser } from "~/service/client/auth.service";
-import type { AuthUser } from "~/types";
+import { changePassword as changePasswordRequest, getMe, loginUser, logoutUser } from "~/service/client/auth.service";
+import type { AuthUser, ChangePasswordInput } from "~/types";
 
 export interface AuthContextValue {
   user: AuthUser | null;
   isLoading: boolean;
   login: (payload: { email: string; password: string }) => Promise<void>;
   logout: () => Promise<void>;
+  changePassword: (payload: ChangePasswordInput) => Promise<void>;
   refreshUser: () => Promise<void>;
 }
 
@@ -53,15 +54,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const changePassword = useCallback(async (payload: ChangePasswordInput) => {
+    await changePasswordRequest(payload);
+    // BE đã xóa hết session và service đã bỏ access token: phiên này kết thúc.
+    setUser(null);
+  }, []);
+
   const value = useMemo(
     () => ({
       user,
       isLoading,
       login,
       logout,
+      changePassword,
       refreshUser,
     }),
-    [user, isLoading, login, logout, refreshUser],
+    [user, isLoading, login, logout, changePassword, refreshUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

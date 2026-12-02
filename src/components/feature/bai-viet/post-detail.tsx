@@ -13,6 +13,7 @@ const FS = ["1.02rem", "1.13rem", "1.26rem"];
 
 export default function PostDetail({ post, related }: { post: PostDetailType; related: PostRow[] }) {
   const ini = getAuthorInitials(post.author.username);
+  const avatar = post.author.avatar ?? null;
   const toast = useToast();
 
   const { toggleSave, setProgress, setLastRead, setFs } = useReadingActions();
@@ -126,9 +127,20 @@ export default function PostDetail({ post, related }: { post: PostDetailType; re
 
         {/* Author box */}
         <aside className="flex gap-[1.1rem] items-start border border-border p-[1.3rem] mb-12">
-          <span className="shrink-0 w-13.5 h-13.5 grid place-items-center bg-foreground text-background font-serif font-[560] text-[1.1rem] tracking-[.04em]">
-            {ini}
-          </span>
+          {avatar ? (
+            <Image
+              src={avatar.url}
+              alt={avatar.alt}
+              width={108}
+              height={108}
+              className="shrink-0 size-13.5 object-cover"
+              style={{ filter: "grayscale(1)" }}
+            />
+          ) : (
+            <span className="shrink-0 w-13.5 h-13.5 grid place-items-center bg-foreground text-background font-serif font-[560] text-[1.1rem] tracking-[.04em]">
+              {ini}
+            </span>
+          )}
           <div>
             <Link
               href={`/tac-gia/${post.author.id}`}
@@ -136,8 +148,9 @@ export default function PostDetail({ post, related }: { post: PostDetailType; re
             >
               {post.author.username}
             </Link>
-            <p className="font-mono text-[.6rem] tracking-[.16em] uppercase text-son my-[.2rem_.2rem_.5rem]">Role</p>
-            <p className="text-[.88rem] leading-[1.65] text-muted-foreground">Bio</p>
+            {post.author.bio && (
+              <p className="mt-[.4rem] text-[.88rem] leading-[1.65] text-muted-foreground">{post.author.bio}</p>
+            )}
           </div>
         </aside>
 

@@ -21,3 +21,9 @@ export type AuthUser = {
   createdAt?: string;
   updatedAt?: string;
 };
+
+/** Body của PATCH /auth/password. */
+export type ChangePasswordInput = {
+  currentPassword: string;
+  newPassword: string;
+};

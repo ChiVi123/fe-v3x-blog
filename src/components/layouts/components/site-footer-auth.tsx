@@ -32,6 +32,12 @@ export function SiteFooterAuth() {
           Xin chào,{" "}
           <span className="text-inverse-foreground font-medium block truncate max-w-[16ch]">{user.username}</span>
         </p>
+        <Link
+          href={`/tac-gia/${user.id}`}
+          className="block py-[.28rem] text-[.92rem] text-inverse-muted transition-[color_.25s] hover:text-son"
+        >
+          Hồ sơ của tôi
+        </Link>
         <button
           type="button"
           onClick={async () => {

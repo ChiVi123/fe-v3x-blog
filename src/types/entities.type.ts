@@ -25,6 +25,7 @@ export type Author = {
   username: string;
   bio: string | null;
   avatarId: string | null;
+  avatar: (Image & { alt: string }) | null;
   createdAt: string;
 };
 
