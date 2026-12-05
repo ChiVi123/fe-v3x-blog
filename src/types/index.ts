@@ -1,6 +1,7 @@
 export * from "./admin.type";
 export * from "./api.type";
 export * from "./auth.type";
+export * from "./comment.type";
 export * from "./entities.type";
 export * from "./profile.type";
 export * from "./query.type";

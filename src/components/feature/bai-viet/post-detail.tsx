@@ -3,6 +3,7 @@
 import { Bookmark, Link2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef } from "react";
+import { CommentSection } from "~/components/feature/bai-viet/comment-section";
 import Image from "~/components/shared/image";
 import { useReadingActions, useReadingStore } from "~/hooks/use-reading-store";
 import { useToast } from "~/hooks/use-toast";
@@ -184,6 +185,8 @@ export default function PostDetail({ post, related }: { post: PostDetailType; re
             ))}
           </aside>
         )}
+
+        <CommentSection postId={post.id} postAuthorId={post.author.id} />
       </article>
 
       {/* Reading toolbar (fixed bottom) */}
