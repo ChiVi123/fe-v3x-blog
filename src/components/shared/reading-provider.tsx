@@ -29,9 +29,7 @@ const LS = {
 
 function loadState(): ReadingState {
   return {
-    savedSet: new Map<string, PostRow>(
-      LS.get<Array<[string, PostRow]>>("tap-saved", []),
-    ),
+    savedSet: new Map<string, PostRow>(LS.get<Array<[string, PostRow]>>("tap-saved", [])),
     readMap: LS.get<ReadMap>("tap-read", {}),
     lastRead: LS.get<ReadingState["lastRead"]>("tap-lastread", null),
     fsLvl: LS.get<number>("tap-fs", 1),
@@ -86,14 +84,9 @@ export interface ReadingStoreContextValue {
   dispatch: React.Dispatch<ReadingAction>;
 }
 
-export const ReadingStoreContext =
-  createContext<ReadingStoreContextValue | null>(null);
+export const ReadingStoreContext = createContext<ReadingStoreContextValue | null>(null);
 
-export function ReadingStoreProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function ReadingStoreProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(reducer, undefined, createInitialState);
 
   useEffect(() => {
@@ -102,9 +95,5 @@ export function ReadingStoreProvider({
 
   const value = useMemo(() => ({ state, dispatch }), [state]);
 
-  return (
-    <ReadingStoreContext.Provider value={value}>
-      {children}
-    </ReadingStoreContext.Provider>
-  );
+  return <ReadingStoreContext.Provider value={value}>{children}</ReadingStoreContext.Provider>;
 }

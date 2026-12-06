@@ -4,10 +4,7 @@ import { Skeleton } from "~/components/ui/skeleton";
 
 function AuthorLoading() {
   return (
-    <div
-      className="max-w-215 mx-auto px-5"
-      style={{ padding: "clamp(2rem,5vw,3.2rem) 20px 7rem" }}
-    >
+    <div className="max-w-215 mx-auto px-5" style={{ padding: "clamp(2rem,5vw,3.2rem) 20px 7rem" }}>
       {/* Back */}
       <Link
         href="/bai-viet"

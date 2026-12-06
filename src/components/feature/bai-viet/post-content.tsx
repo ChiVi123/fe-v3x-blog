@@ -8,12 +8,7 @@ async function PostContent({ params }: { params: Promise<{ slug: string }> }) {
   if (!post) notFound();
 
   const relate = await queryPosts({ author: post.author.id });
-  return (
-    <PostDetail
-      post={post}
-      related={relate.data.filter((t) => t.id !== post.id)}
-    />
-  );
+  return <PostDetail post={post} related={relate.data.filter((t) => t.id !== post.id)} />;
 }
 
 export default PostContent;

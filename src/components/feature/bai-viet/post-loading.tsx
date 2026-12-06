@@ -2,10 +2,7 @@ import { Skeleton } from "~/components/ui/skeleton";
 
 function PostLoading() {
   return (
-    <article
-      className="max-w-180 mx-auto px-5"
-      style={{ padding: "clamp(2.2rem,5vw,3.4rem) 20px 8rem" }}
-    >
+    <article className="max-w-180 mx-auto px-5" style={{ padding: "clamp(2.2rem,5vw,3.4rem) 20px 8rem" }}>
       {/* Category + issue */}
       <Skeleton className="w-16.25 h-[16.31px] rounded-full" />
 
@@ -27,9 +24,7 @@ function PostLoading() {
       {/* End marker */}
       <div className="flex items-center gap-[1.1rem] my-12">
         <span className="flex-1 h-px bg-border" />
-        <em className="font-mono not-italic text-[.64rem] tracking-[.24em] uppercase text-muted-foreground">
-          Hết.
-        </em>
+        <em className="font-mono not-italic text-[.64rem] tracking-[.24em] uppercase text-muted-foreground">Hết.</em>
         <span className="flex-1 h-px bg-border" />
       </div>
 
@@ -48,9 +43,7 @@ function PostLoading() {
       {/* Related */}
       {
         <aside className="mt-[3.4rem] border-t border-foreground pt-[1.6rem]">
-          <p className="font-mono text-[.64rem] tracking-[.18em] uppercase text-son mb-[1.1rem]">
-            Đọc tiếp
-          </p>
+          <p className="font-mono text-[.64rem] tracking-[.18em] uppercase text-son mb-[1.1rem]">Đọc tiếp</p>
         </aside>
       }
     </article>

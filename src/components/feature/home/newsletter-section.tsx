@@ -12,13 +12,10 @@ export function NewsletterSection() {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const email = (
-      formRef.current?.querySelector("input") as HTMLInputElement
-    )?.value?.trim();
+    const email = (formRef.current?.querySelector("input") as HTMLInputElement)?.value?.trim();
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       if (msgRef.current) {
-        msgRef.current.textContent =
-          "Địa chỉ này có vẻ chưa đúng — thử kiểm tra lại nhé.";
+        msgRef.current.textContent = "Địa chỉ này có vẻ chưa đúng — thử kiểm tra lại nhé.";
       }
       const f = fieldRef.current;
       if (f) {
@@ -41,9 +38,7 @@ export function NewsletterSection() {
           style={{ gridTemplateColumns: "1.1fr .9fr" }}
         >
           <div>
-            <span className="font-mono text-[.66rem] tracking-[.16em] uppercase text-son">
-              (03) — Thư tuần san
-            </span>
+            <span className="font-mono text-[.66rem] tracking-[.16em] uppercase text-son">(03) — Thư tuần san</span>
             <h2
               className="font-serif leading-[1.1] tracking-[-0.01em] my-[1.1rem_0_1.2rem]"
               style={{
@@ -55,8 +50,8 @@ export function NewsletterSection() {
               Một lá thư mỗi <em className="italic text-son">Chủ nhật</em> sáng.
             </h2>
             <p className="text-inverse-muted leading-[1.75] text-[.98rem] max-w-[44ch]">
-              Ba bài viết chọn lọc, một trích dẫn đáng nhớ, không một dòng quảng
-              cáo. Đọc hết trong mười phút, kể cả lúc đang pha cà phê.
+              Ba bài viết chọn lọc, một trích dẫn đáng nhớ, không một dòng quảng cáo. Đọc hết trong mười phút, kể cả lúc
+              đang pha cà phê.
             </p>
             <p className="flex items-center gap-[.6rem] mt-8 font-mono text-[.7rem] tracking-widest uppercase">
               <span className="w-2 h-2 rounded-full bg-son animate-pulse-dot" />
@@ -87,10 +82,7 @@ export function NewsletterSection() {
                 <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
               </button>
             </div>
-            <p
-              ref={msgRef}
-              className="min-h-[1.2em] mt-[.8rem] font-mono text-[.7rem] tracking-[.06em] text-son"
-            />
+            <p ref={msgRef} className="min-h-[1.2em] mt-[.8rem] font-mono text-[.7rem] tracking-[.06em] text-son" />
             <p className="mt-[.6rem] text-[.8rem] text-inverse-muted">
               Miễn phí mãi mãi. Hủy đăng ký chỉ mất một cú click.
             </p>

@@ -15,8 +15,7 @@ export default function SavedContent() {
 
   const postList = useMemo(() => {
     return Array.from(savedSet.values()).sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     );
   }, [savedSet]);
 
@@ -37,9 +36,7 @@ export default function SavedContent() {
     <div className="wrapper" style={{ paddingTop: "clamp(2.2rem,5vw,3.4rem)" }}>
       <div className="flex justify-between items-end gap-6 flex-wrap border-b border-foreground pb-[1.3rem] mb-[.4rem]">
         <div className="flex items-baseline gap-4">
-          <span className="font-mono text-[.72rem] tracking-widest text-son">
-            (02)
-          </span>
+          <span className="font-mono text-[.72rem] tracking-widest text-son">(02)</span>
           <h1
             className="font-serif font-medium tracking-[-0.01em]"
             style={{
@@ -57,13 +54,9 @@ export default function SavedContent() {
 
       {postList.length === 0 ? (
         <div className="border-[1.5px] border-dashed border-border grid place-items-center gap-[.9rem] p-12 text-center mt-6">
-          <Bookmark
-            className="w-6.5 h-6.5 text-muted-foreground"
-            strokeWidth={1.6}
-          />
+          <Bookmark className="w-6.5 h-6.5 text-muted-foreground" strokeWidth={1.6} />
           <p className="text-[.95rem] text-muted-foreground max-w-[34ch] leading-[1.6]">
-            Chưa có bài nào được lưu. Chạm hình dấu bookmark ở bất kỳ bài viết
-            để giữ lại đọc sau.
+            Chưa có bài nào được lưu. Chạm hình dấu bookmark ở bất kỳ bài viết để giữ lại đọc sau.
           </p>
           <Link
             href="/bai-viet"
@@ -75,13 +68,7 @@ export default function SavedContent() {
       ) : (
         <div>
           {postList.map((p, i) => (
-            <PostRow
-              key={p.id}
-              post={p}
-              index={i}
-              showUnsave
-              onUnsave={handleUnsave}
-            />
+            <PostRow key={p.id} post={p} index={i} showUnsave onUnsave={handleUnsave} />
           ))}
         </div>
       )}
