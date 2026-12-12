@@ -12,7 +12,6 @@ import type {
   PostMutationResult,
   PostStatus,
   UpdatePostInput,
-  UploadedImage,
   UserRole,
   UserStatus,
 } from "~/types";
@@ -93,11 +92,4 @@ export function changePostStatus(id: string, status: PostStatus): Promise<PostMu
 
 export function deletePost(id: string): Promise<void> {
   return apiClient.delete(`/posts/${id}`);
-}
-
-export function uploadImage(file: File, alt: string): Promise<UploadedImage> {
-  const form = new FormData();
-  form.append("file", file);
-  form.append("alt", alt);
-  return apiClient.post<UploadedImage>("/images", form);
 }

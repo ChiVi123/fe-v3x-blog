@@ -22,14 +22,8 @@ import { useToast } from "~/hooks/use-toast";
 import type { PostFormValues } from "~/lib/post.schema";
 import { getPostErrorMessage } from "~/lib/post-error";
 import { dateFormat } from "~/lib/utils";
-import {
-  changePostStatus,
-  deletePost,
-  getCategories,
-  getMyPost,
-  updatePost,
-  uploadImage,
-} from "~/service/client/admin.service";
+import { changePostStatus, deletePost, getCategories, getMyPost, updatePost } from "~/service/client/admin.service";
+import { uploadImage } from "~/service/client/images.service";
 import { revalidatePosts } from "~/service/server/revalidate.action";
 import type { CategoryRow, ManagedPost, PostStatus } from "~/types";
 

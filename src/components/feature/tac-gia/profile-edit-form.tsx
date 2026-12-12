@@ -15,7 +15,7 @@ import { getImageErrorMessage } from "~/lib/post-error";
 import { type ProfileFormValues, profileSchema } from "~/lib/profile.schema";
 import { getProfileErrorMessage } from "~/lib/profile-error";
 import { getAuthorInitials } from "~/lib/utils";
-import { uploadImage } from "~/service/client/admin.service";
+import { uploadImage } from "~/service/client/images.service";
 import { updateProfile } from "~/service/client/profile.service";
 import { revalidatePosts } from "~/service/server/revalidate.action";
 import type { Author, UpdateProfileInput } from "~/types";

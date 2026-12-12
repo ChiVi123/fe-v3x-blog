@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Skeleton } from "~/components/ui/skeleton";
+import { dateFormat } from "~/lib/utils";
 import { getAdminPosts, getAdminUsers, getCategories } from "~/service/client/admin.service";
 import type { AdminPostQuery, AdminPostRow, CategoryRow, PostStatus } from "~/types";
 
@@ -22,15 +23,6 @@ const labelClass = "font-mono text-[.6rem] tracking-widest uppercase text-muted-
 type AuthorOption = { id: string; username: string };
 
 /* ─── Helpers ─── */
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("vi-VN", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
-}
-
 function statusBadge(status: PostStatus) {
   return status === "published" ? (
     <span className="font-mono text-[.6rem] tracking-widest uppercase text-son">Đã xuất bản</span>
@@ -320,10 +312,10 @@ export function PostsContent() {
                     <td className="py-3 pr-4 text-xs text-muted-foreground">{post.author?.username ?? "—"}</td>
                     <td className="py-3 pr-4">{statusBadge(post.status)}</td>
                     <td className="py-3 pr-4 font-mono text-[.68rem] text-muted-foreground">
-                      {formatDate(post.createdAt)}
+                      {dateFormat(post.createdAt, "numeric")}
                     </td>
                     <td className="py-3 pr-4 font-mono text-[.68rem] text-muted-foreground">
-                      {post.publishedAt ? formatDate(post.publishedAt) : "—"}
+                      {post.publishedAt ? dateFormat(post.publishedAt, "numeric") : "—"}
                     </td>
                     <td className="py-3">
                       <Link

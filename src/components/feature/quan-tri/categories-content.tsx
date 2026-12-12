@@ -1,8 +1,19 @@
 "use client";
 
 import { Check, Pencil, Plus, RefreshCw, Trash2, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "~/components/ui/alert-dialog";
 import { Skeleton } from "~/components/ui/skeleton";
+import { useLastValue } from "~/hooks/use-last-value";
 import { useToast } from "~/hooks/use-toast";
 import { createCategory, deleteCategory, getCategories, renameCategory } from "~/service/client/admin.service";
 import { revalidateCategories } from "~/service/server/revalidate.action";
@@ -58,7 +69,7 @@ export function CategoriesContent() {
   /* ── Xóa ── */
   const [pendingDelete, setPendingDelete] = useState<CategoryRow | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const deleteTarget = useLastValue(pendingDelete);
 
   /* ── Tải dữ liệu ── */
   useEffect(() => {
@@ -153,14 +164,11 @@ export function CategoriesContent() {
     }
   }
 
-  /* ── Xóa ── */
   function openDelete(category: CategoryRow) {
     setPendingDelete(category);
-    dialogRef.current?.showModal();
   }
 
   function closeDialog() {
-    dialogRef.current?.close();
     setPendingDelete(null);
   }
 
@@ -361,37 +369,33 @@ export function CategoriesContent() {
       </div>
 
       {/* Hộp xác nhận xóa */}
-      <dialog
-        ref={dialogRef}
-        className="m-auto w-full max-w-sm border border-border bg-background p-6 backdrop:bg-black/40"
-        onClose={() => setPendingDelete(null)}
+      <AlertDialog
+        open={pendingDelete !== null}
+        onOpenChange={(open) => {
+          if (!open && !isDeleting) setPendingDelete(null);
+        }}
       >
-        <p className="mb-2 font-mono text-[.65rem] tracking-[.14em] uppercase text-son">Xác nhận</p>
-        <p className="mb-2 font-serif text-[1.1rem] font-medium">Xóa chuyên mục &ldquo;{pendingDelete?.name}&rdquo;?</p>
-        <p className="mb-6 text-sm text-muted-foreground">
-          Thao tác này không thể hoàn tác. Nếu chuyên mục còn bài viết (kể cả bản nháp), hệ thống sẽ từ chối.
-        </p>
-        <div className="flex justify-end gap-3">
-          <button
-            type="button"
-            onClick={closeDialog}
-            disabled={isDeleting}
-            className="cursor-pointer border border-border px-4 py-2 font-mono text-[.68rem] tracking-widest uppercase transition-colors hover:border-foreground disabled:opacity-50"
-          >
-            Huỷ
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              void handleDelete();
-            }}
-            disabled={isDeleting}
-            className="cursor-pointer border border-foreground bg-foreground px-4 py-2 font-mono text-[.68rem] tracking-widest uppercase text-background transition-opacity hover:opacity-80 disabled:opacity-50"
-          >
-            {isDeleting ? "Đang xóa…" : "Xóa chuyên mục"}
-          </button>
-        </div>
-      </dialog>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Xóa chuyên mục &ldquo;{deleteTarget?.name}&rdquo;?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Thao tác này không thể hoàn tác. Nếu chuyên mục còn bài viết (kể cả bản nháp), hệ thống sẽ từ chối.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isDeleting}>Hủy</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              disabled={isDeleting}
+              onClick={() => {
+                void handleDelete();
+              }}
+            >
+              {isDeleting ? "Đang xóa…" : "Xóa chuyên mục"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

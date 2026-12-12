@@ -1,9 +1,17 @@
-export function dateFormat(date: string | number | Date, type: "short" | "long" = "short") {
+export function dateFormat(date: string | number | Date, type: "short" | "long" | "numeric" = "short") {
   const d = new Date(date);
 
   if (type === "short") {
     return d.toLocaleDateString("vi-VN", {
       // year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+  }
+
+  if (type === "numeric") {
+    return d.toLocaleDateString("vi-VN", {
+      year: "numeric",
       month: "2-digit",
       day: "2-digit",
     });

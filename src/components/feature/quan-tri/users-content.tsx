@@ -3,9 +3,21 @@
 import { ChevronLeft, ChevronRight, Lock, RefreshCw, Search, Shield, ShieldOff, Unlock } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "~/components/ui/alert-dialog";
 import { Skeleton } from "~/components/ui/skeleton";
 import { useAuth } from "~/hooks/use-auth";
+import { useLastValue } from "~/hooks/use-last-value";
 import { useToast } from "~/hooks/use-toast";
+import { dateFormat } from "~/lib/utils";
 import { getAdminUsers, updateAdminUserRole, updateAdminUserStatus } from "~/service/client/admin.service";
 import type { AdminUser, AdminUserQuery, UserRole, UserStatus } from "~/types";
 
@@ -14,15 +26,6 @@ const LIMIT = 10;
 const SKELETON_ROW_KEYS = Array.from({ length: LIMIT }, (_, i) => `skeleton-row-${i}`);
 
 /* ─── Helpers ─── */
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("vi-VN", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
-}
-
 function roleBadge(role: UserRole) {
   return role === "admin" ? (
     <span className="inline-flex items-center gap-1 font-mono text-[.6rem] tracking-widest uppercase text-son">
@@ -42,10 +45,10 @@ function statusBadge(status: UserStatus) {
   );
 }
 
-/* ─── Hộp xác nhận (native <dialog>) ─── */
+/* ─── Hộp xác nhận (AlertDialog) ─── */
 
 type ConfirmDialogProps = {
-  dialogRef: React.RefObject<HTMLDialogElement | null>;
+  open: boolean;
   title: string;
   description: string;
   confirmLabel: string;
@@ -54,46 +57,29 @@ type ConfirmDialogProps = {
   isPending: boolean;
 };
 
-function ConfirmDialog({
-  dialogRef,
-  title,
-  description,
-  confirmLabel,
-  onConfirm,
-  onCancel,
-  isPending,
-}: ConfirmDialogProps) {
+function ConfirmDialog({ open, title, description, confirmLabel, onConfirm, onCancel, isPending }: ConfirmDialogProps) {
   return (
-    <dialog
-      ref={dialogRef}
-      className="m-auto w-full max-w-sm border border-border bg-background p-6 backdrop:bg-black/40"
-      onClose={onCancel}
+    <AlertDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next && !isPending) onCancel();
+      }}
     >
-      <p className="font-mono text-[.65rem] tracking-[.14em] uppercase text-son mb-2">Xác nhận</p>
-      <p className="font-serif font-medium text-[1.1rem] mb-2">{title}</p>
-      <p className="text-sm text-muted-foreground mb-6">{description}</p>
-      <div className="flex justify-end gap-3">
-        <button
-          type="button"
-          onClick={onCancel}
-          disabled={isPending}
-          className="font-mono text-[.68rem] tracking-widest uppercase px-4 py-2 border border-border hover:border-foreground transition-colors disabled:opacity-50 cursor-pointer"
-        >
-          Huỷ
-        </button>
-        <button
-          type="button"
-          onClick={onConfirm}
-          disabled={isPending}
-          className="font-mono text-[.68rem] tracking-widest uppercase px-4 py-2 border border-foreground bg-foreground text-background hover:opacity-80 transition-opacity disabled:opacity-50 cursor-pointer"
-        >
-          {isPending ? "Đang xử lý…" : confirmLabel}
-        </button>
-      </div>
-    </dialog>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{title}</AlertDialogTitle>
+          <AlertDialogDescription>{description}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel disabled={isPending}>Hủy</AlertDialogCancel>
+          <AlertDialogAction disabled={isPending} onClick={onConfirm}>
+            {isPending ? "Đang xử lý…" : confirmLabel}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }
-
 /* ─── Component chính ─── */
 
 export function UsersContent() {
@@ -211,15 +197,12 @@ export function UsersContent() {
 
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
   const [actionInProgress, setActionInProgress] = useState<string | null>(null); // userId đang xử lý
-  const dialogRef = useRef<HTMLDialogElement>(null);
 
   const openConfirm = (action: PendingAction) => {
     setPendingAction(action);
-    dialogRef.current?.showModal();
   };
 
   const closeDialog = () => {
-    dialogRef.current?.close();
     setPendingAction(null);
   };
 
@@ -254,35 +237,37 @@ export function UsersContent() {
 
   const totalPages = Math.max(1, Math.ceil(total / LIMIT));
 
-  /* ── Nhãn hộp xác nhận ── */
+  /* ── Nhãn hộp xác nhận (dùng giá trị cuối để không nháy trống lúc đóng) ── */
+  const displayAction = useLastValue(pendingAction);
+
   const confirmTitle = (() => {
-    if (!pendingAction) return "";
-    if (pendingAction.type === "role") {
-      return pendingAction.newRole === "admin"
-        ? `Nâng quyền "${pendingAction.user.username}" thành Quản trị viên?`
-        : `Hạ quyền "${pendingAction.user.username}" thành Người dùng?`;
+    if (!displayAction) return "";
+    if (displayAction.type === "role") {
+      return displayAction.newRole === "admin"
+        ? `Nâng quyền "${displayAction.user.username}" thành Quản trị viên?`
+        : `Hạ quyền "${displayAction.user.username}" thành Người dùng?`;
     }
-    return pendingAction.newStatus === "banned"
-      ? `Khóa tài khoản "${pendingAction.user.username}"?`
-      : `Mở khóa tài khoản "${pendingAction.user.username}"?`;
+    return displayAction.newStatus === "banned"
+      ? `Khóa tài khoản "${displayAction.user.username}"?`
+      : `Mở khóa tài khoản "${displayAction.user.username}"?`;
   })();
 
   const confirmDesc = (() => {
-    if (!pendingAction) return "";
-    if (pendingAction.type === "role") {
-      return pendingAction.newRole === "admin"
+    if (!displayAction) return "";
+    if (displayAction.type === "role") {
+      return displayAction.newRole === "admin"
         ? "Quản trị viên có toàn quyền truy cập hệ thống. Hãy chắc chắn trước khi thực hiện."
         : "Người dùng sẽ không còn quyền truy cập trang quản trị.";
     }
-    return pendingAction.newStatus === "banned"
+    return displayAction.newStatus === "banned"
       ? "Người dùng sẽ không thể đăng nhập cho đến khi được mở khóa."
       : "Người dùng sẽ có thể đăng nhập và sử dụng hệ thống bình thường.";
   })();
 
   const confirmLabel = (() => {
-    if (!pendingAction) return "Xác nhận";
-    if (pendingAction.type === "role") return pendingAction.newRole === "admin" ? "Nâng quyền" : "Hạ quyền";
-    return pendingAction.newStatus === "banned" ? "Khóa tài khoản" : "Mở khóa";
+    if (!displayAction) return "Xác nhận";
+    if (displayAction.type === "role") return displayAction.newRole === "admin" ? "Nâng quyền" : "Hạ quyền";
+    return displayAction.newStatus === "banned" ? "Khóa tài khoản" : "Mở khóa";
   })();
 
   /* ── Render ── */
@@ -464,7 +449,7 @@ export function UsersContent() {
                       <td className="py-3 pr-4">{statusBadge(user.status)}</td>
                       <td className="py-3 pr-4 font-mono text-[.72rem]">{user.postsCount.toLocaleString("vi-VN")}</td>
                       <td className="py-3 pr-4 font-mono text-[.68rem] text-muted-foreground">
-                        {formatDate(user.createdAt)}
+                        {dateFormat(user.createdAt, "numeric")}
                       </td>
                       <td className="py-3">
                         <div className="flex items-center gap-2">
@@ -559,7 +544,7 @@ export function UsersContent() {
 
       {/* Hộp xác nhận */}
       <ConfirmDialog
-        dialogRef={dialogRef}
+        open={pendingAction !== null}
         title={confirmTitle}
         description={confirmDesc}
         confirmLabel={confirmLabel}
